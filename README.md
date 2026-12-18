@@ -1,10 +1,10 @@
 # DyAda Java
 
-**Last Updated**: 2026-12-16
+**Last Updated**: 2026-12-17
 **Status**: Active
 **Owner**: Project Maintainers
 
-DyAda Java is the Java implementation of dyadic adaptivity primitives in the Luciferase repository: level/index coordinates, Morton linearization, refinement descriptors, an adaptive mesh with entity tracking, coordinate transformations, and bit arrays. It is the Maven module `dyada-java` (artifact version 0.0.5-SNAPSHOT, JPMS module name `com.dyada`). The module has no dependency on other Luciferase modules.
+DyAda Java is the Java implementation of dyadic adaptivity primitives extracted from the Luciferase repository (https://github.com/Hellblazer/Luciferase) with its history: level/index coordinates, Morton linearization, refinement descriptors, an adaptive mesh with entity tracking, coordinate transformations, and bit arrays. The Maven coordinates are `com.hellblazer.dyada:dyada-java:0.0.5-SNAPSHOT` and the JPMS module name is `com.dyada`. It has no dependency on Luciferase.
 
 ## Overview
 
@@ -350,7 +350,7 @@ The root `pom.xml` passes `--enable-preview` to the compiler and to the Surefire
 
 ### Dependencies
 
-`dyada-java/pom.xml` declares these dependencies. Versions come from the root `pom.xml`.
+`pom.xml` declares these dependencies and their versions.
 
 | Dependency | Scope | Version |
 | ---------- | ----- | ------- |
@@ -359,35 +359,34 @@ The root `pom.xml` passes `--enable-preview` to the compiler and to the Surefire
 | `org.slf4j:slf4j-api` | compile | 2.0.16 |
 | `ch.qos.logback:logback-classic` | compile | 1.5.13 |
 
-The module pom also configures the JaCoCo Maven plugin 0.8.10. It runs `prepare-agent` and binds the `report` goal to the `test` phase.
+No coverage plugin is configured. The JaCoCo 0.8.10 setup that the module carried inside Luciferase cannot read Java 25 class files and was dropped at extraction.
 
 ## Build commands
 
-Run the commands from the Luciferase repository root, or from `dyada-java/`.
+Run the commands from the repository root. The Maven wrapper needs Java 25.
 
 ```bash
 # Compile the module
-mvn -pl dyada-java clean compile
+./mvnw clean compile
 
 # Run all module tests
-mvn -pl dyada-java test
+./mvnw test
 
 # Run the jqwik property tests and the integration tests
-mvn -pl dyada-java test -Dtest='*PropertyTest'
-mvn -pl dyada-java test -Dtest='*IntegrationTest'
+./mvnw test -Dtest='*PropertyTest'
+./mvnw test -Dtest='*IntegrationTest'
 
 # Build the jar and install it to the local repository
-mvn -pl dyada-java clean package
-mvn -pl dyada-java install
+./mvnw clean package
+./mvnw install
 ```
 
-The JaCoCo report is written under `dyada-java/target/site/jacoco` during `mvn test`.
 
 ## Testing
 
 ### Test counts (2026-12-16)
 
-Counted from annotations in `dyada-java/src/test/java`: 38 Java files and 737 annotated test methods.
+Counted from annotations in `src/test/java`: 38 Java files and 737 annotated test methods.
 
 | Annotation | Count |
 | ---------- | ----- |
@@ -411,8 +410,8 @@ The jqwik property tests are `core/CoordinatePropertyTest`, `discretization/Spat
 
 ## Contributing
 
-- The module lives in the Luciferase repository. Make changes there, under the repository's own contribution rules.
-- Run `mvn -pl dyada-java test` before you push. Run the property tests when you change a `*Property*` class or a mathematical operation.
+- Open a pull request against this repository.
+- Run `./mvnw test` before you push. Run the property tests when you change a `*Property*` class or a mathematical operation.
 - Document concurrent behavior in the class Javadoc when you change the thread-safety of a class.
 - The module pom has no coverage threshold and no formatter plugin. Match the style of the surrounding code.
 
@@ -429,7 +428,7 @@ Licensed under AGPL v3.0. See the LICENSE file at the repository root.
 
 ## API reference
 
-Run `mvn -pl dyada-java javadoc:javadoc` for generated API documentation. The module pom does not configure the Javadoc plugin, so Maven resolves its default version.
+Run `./mvnw javadoc:javadoc` for generated API documentation. The pom does not configure the Javadoc plugin, so Maven resolves its default version.
 
 ### Core classes
 
