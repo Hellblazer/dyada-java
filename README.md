@@ -6,6 +6,8 @@
 
 DyAda Java is the Java implementation of dyadic adaptivity primitives extracted from the Luciferase repository (https://github.com/Hellblazer/Luciferase) with its history: level/index coordinates, Morton linearization, refinement descriptors, an adaptive mesh with entity tracking, coordinate transformations, and bit arrays. The Maven coordinates are `com.hellblazer.dyada:dyada-java:0.0.5-SNAPSHOT` and the JPMS module name is `com.dyada`. It has no dependency on Luciferase.
 
+Until December 2026 the module was built inside the Luciferase repository under the coordinates `com.hellblazer.luciferase:dyada-java`. This repository builds `com.hellblazer.dyada:dyada-java` and has no published release yet.
+
 ## Overview
 
 ### Key mathematical concepts
